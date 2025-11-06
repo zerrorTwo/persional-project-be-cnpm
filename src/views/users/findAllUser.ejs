@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/user-list.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="navbar">
+            <ul>
+                <li><a href="/">🏠 Trang Chủ</a></li>
+                <li><a href="/about">ℹ️ About</a></li>
+                <li><a href="/crud">➕ Tạo User</a></li>
+                <li><a href="/get-crud">📋 Danh Sách</a></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h1>📋 Danh Sách Người Dùng</h1>
+            <p style="color: #6b7280; margin-bottom: 1.5rem;">Tổng cộng: <strong>
+                    <%= datalist.length %>
+                </strong> người dùng</p>
+
+            <% if(datalist && datalist.length> 0) { %>
+                <div style="overflow-x: auto;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Email</th>
+                                <th>Tên</th>
+                                <th>Họ</th>
+                                <th>SĐT</th>
+                                <th>Giới Tính</th>
+                                <th>Địa Chỉ</th>
+                                <th>Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% datalist.forEach(user=> { %>
+                                <tr>
+                                    <td><code><%= user._id.toString().substring(0, 8) %>...</code></td>
+                                    <td>
+                                        <%= user.email %>
+                                    </td>
+                                    <td>
+                                        <%= user.firstName %>
+                                    </td>
+                                    <td>
+                                        <%= user.lastName %>
+                                    </td>
+                                    <td>
+                                        <%= user.phoneNumber || '-' %>
+                                    </td>
+                                    <td>
+                                        <%= user.gender ? '👨 Nam' : '👩 Nữ' %>
+                                    </td>
+                                    <td>
+                                        <%= user.address || '-' %>
+                                    </td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <a href="/edit-crud?id=<%= user._id %>" class="btn btn-warning">✏️ Sửa</a>
+                                            <a href="#" onclick="deleteUser('<%= user._id %>')"
+                                                class="btn btn-danger">🗑️ Xóa</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } else { %>
+                    <div style="text-align: center; padding: 2rem; color: #6b7280;">
+                        <p style="font-size: 3rem; margin-bottom: 1rem;">📭</p>
+                        <p>Chưa có người dùng nào. <a href="/crud" style="color: #667eea;">Tạo mới</a></p>
+                    </div>
+                    <% } %>
+
+                        <div class="btn-group">
+                            <a href="/crud" class="btn btn-primary">➕ Tạo User Mới</a>
+                            <a href="/" class="btn btn-secondary">⬅ Quay Lại</a>
+                        </div>
+        </div>
+    </div>
+
+    <script src="/js/toast.js"></script>
+    <script>
+        function deleteUser(userId) {
+            if (confirm('Bạn chắc chắn muốn xóa user này?')) {
+                window.location.href = '/delete-crud?id=' + userId;
+            }
+        }
+    </script>
+</body>
+
+</html>

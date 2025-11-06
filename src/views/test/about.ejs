@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Page</title>
+    <link rel="stylesheet" href="/css/global.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="navbar">
+            <ul>
+                <li><a href="/">🏠 Trang Chủ</a></li>
+                <li><a href="/about">ℹ️ About</a></li>
+                <li><a href="/crud">➕ Tạo User</a></li>
+                <li><a href="/get-crud">📋 Danh Sách</a></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h1>ℹ️ Về Ứng Dụng</h1>
+            <p style="font-size: 1.1rem; line-height: 1.8;">
+                Đây là một ứng dụng quản lý người dùng được xây dựng với công nghệ hiện đại:
+            </p>
+            <ul style="margin: 1.5rem 0 1.5rem 2rem; line-height: 2;">
+                <li><strong>Backend:</strong> Node.js + Express.js</li>
+                <li><strong>Database:</strong> MongoDB</li>
+                <li><strong>Template Engine:</strong> EJS</li>
+                <li><strong>Password Hashing:</strong> Bcrypt</li>
+                <li><strong>Frontend:</strong> HTML5 + CSS3 (Custom Design)</li>
+                <li><strong>Notification:</strong> Toast System</li>
+            </ul>
+
+            <h2 style="margin-top: 2rem;">✨ Tính Năng Chính</h2>
+            <ul style="margin: 1.5rem 0 1.5rem 2rem; line-height: 2;">
+                <li>✓ Tạo người dùng mới với mã hóa mật khẩu</li>
+                <li>✓ Xem danh sách tất cả người dùng</li>
+                <li>✓ Chỉnh sửa thông tin người dùng</li>
+                <li>✓ Xóa người dùng</li>
+                <li>✓ Thông báo tạo/cập nhật thành công</li>
+            </ul>
+
+            <div class="btn-group">
+                <a href="/get-crud" class="btn btn-primary">📋 Xem Danh Sách</a>
+                <a href="/" class="btn btn-secondary">⬅ Quay Lại</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/toast.js"></script>
+</body>
+
+</html>

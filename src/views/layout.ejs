@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title || 'CRUD App' %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <div class="navbar">
+            <ul>
+                <li><a href="/">🏠 Trang Chủ</a></li>
+                <li><a href="/about">ℹ️ About</a></li>
+                <li><a href="/crud">➕ Tạo User</a></li>
+                <li><a href="/get-crud">📋 Danh Sách</a></li>
+            </ul>
+        </div>
+
+        <%- body %>
+    </div>
+
+    <script src="/js/toast.js"></script>
+    <style>
+        @keyframes slideOut {
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+
+</html>

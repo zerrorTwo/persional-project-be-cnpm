@@ -1,0 +1,26 @@
+{
+  "development": {
+    "username": "",
+    "password": "",
+    "database": "node_fulltask_mongo",
+    "host": "127.0.0.1",
+    "port": 27017,
+    "dialect": "mongodb"
+  },
+  "test": {
+    "username": "",
+    "password": "",
+    "database": "database_test",
+    "host": "127.0.0.1",
+    "port": 27017,
+    "dialect": "mongodb"
+  },
+  "production": {
+    "username": "",
+    "password": "",
+    "database": "database_production",
+    "host": "127.0.0.1",
+    "port": 27017,
+    "dialect": "mongodb"
+  }
+}
